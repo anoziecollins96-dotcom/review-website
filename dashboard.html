@@ -1,0 +1,68 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="big">
+        <a href="" class="logo">logo</a>
+        <ul class="nav-items">
+            <li><a href="">Home</a></li>
+            <li><a href="">About</a></li>
+            <li><a href="">Contact</a></li>
+            <li><a href="">Login</a></li>
+
+        </ul>
+        <button id="open">open</button>
+    </nav>
+
+    <nav class="responsive">
+        <button id="close"><span>&times;</span></button>
+        <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="">About</a></li>
+            <li><a href="">Contact</a></li> 
+            <li><a href="">Login</a></li>
+        </ul>
+    </nav>
+    
+    <h1 id="demo"></h1>
+
+    <h1 id="demo2"></h1>
+
+    <div>
+<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d63544.42079929276!2d7.0606007!3d5.488554399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sng!4v1773921554996!5m2!1sen!2sng" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</body>
+<script>
+    document.getElementById('open').addEventListener('click', () => {
+        document.getElementById('responsive').style.display = 'block'
+        document.getElementById('responsive').style.width = '40%'
+
+    })
+
+    document.getElementById('close').addEventListener('click', () => {
+        document.getElementById('responsive').style.display = 'none'
+    })
+
+    setInterval(() => {
+        let dt = new Date()
+        document.getElementById('demo').innerHTML = dt.toLocaleTimeString()
+    }, 1000);
+
+    // typewriter
+    let txt = 'WE ARE LEARNING JAVASCRIPT IN THE CLASS'
+    let i = 0
+
+    function typewriter(){
+        if(i < txt.length){
+            document.getElementById('demo2').innerHTML += txt[i]
+            i++
+            setTimeout(typewriter, 200);
+        }
+    }
+    typewriter()
+</script>
+</html>

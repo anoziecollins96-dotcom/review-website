@@ -1,0 +1,97 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .one{
+            padding: 10px;
+        }
+        .one input{
+            width: 50%;
+            border: 1px;
+            padding: 10px;
+        }
+        .one button{
+            padding: 10px;
+            background-color: blue;
+            border: none;
+            color: white;
+        }
+        .btn{
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1;
+            font-size: 15px;
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            display: none;
+        }
+        body{ height: 4000px;}
+    </style>
+</head>
+<body>
+    <div class="">
+        <label for="">Enter location</label><br>
+        <input type="text" id="location"> 
+    </div>
+    <div class="one">
+        <button id="search">search</button>
+    </div>
+    <div class="one" id="result"></div>
+
+    <button class="btn" id="btn">top</button>
+
+    
+    
+</body>
+<script>
+    let search = document.getElementById('search')
+    search.addEventListener('click', () => {
+        let location = document.getElementById('location').value
+        search.innerHTML = 'searching'
+        search.disabled = true
+
+        if(location == ''){
+            serach.innerHTML = 'search'
+            search.disabled = false
+            return
+
+        }
+
+        document.getElementById('result').innerHTML = `<iframe src="https://maps.google.com/maps?q=${location}&amp;output=embed" width="100%" height="500px"></iframe>`
+
+
+        search.innerHTML = 'search'
+        search.disabled = false
+        return
+
+        
+
+    
+    })
+
+    // script to hide / show button
+    window.onscroll = function(){
+        if(document.body.scrollTop > 50 || document.documentElement.scrollTop > 50){
+            document.getElementById('btn').style.display = 'inline'
+        }else{
+            document.getElementById('btn').style.display = 'none'
+        }
+    }
+
+    // script to move the page to the top
+    document.getElementById('btn').addEventListener('click', () => {
+        window.scrollTo({top: 0, behaviour: 'smooth'})
+    })
+
+
+</script>
+
+</html>
+    
